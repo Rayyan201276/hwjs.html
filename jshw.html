@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Array Mapping and Sorting</title>
+</head>
+<body>
+
+    <!-- Description about the activity -->
+    <h2>Mapping an Array and Sorting the Result</h2>
+    <p>
+        This activity demonstrates how to map an array of numbers using a
+        multiplication function and then display the mapped values in
+        ascending and descending order using buttons.
+    </p>
+
+    <!-- p tags with id to display result -->
+    <p>Mapped values:</p>
+    <p id="product_value"></p>
+
+    <button id="ascBtn">Ascending order</button>
+    <button id="descBtn">Descending order</button>
+
+    <script>
+        (function() {
+            // Original numbers
+            const numbers = [25, 12, 19, 94];
+
+            // Map function - multiply each number by 50
+            function multiplyBy50(n) { return n * 50; }
+
+            // Create mapped array
+            let mapped = numbers.map(multiplyBy50);
+
+            // Render helper: displays values with a label
+            function render(values, label) {
+                const el = document.getElementById('product_value');
+                el.textContent = label + ' ' + values.join(', ');
+            }
+
+            // Initial render
+            render(mapped, 'The Mapped values are:');
+
+            // Ascending order handler
+            document.getElementById('ascBtn').addEventListener('click', function() {
+                mapped = [...mapped].sort((a, b) => a - b); // create copy to avoid side-effects
+                render(mapped, 'The ascending order of mapped values are:');
+            });
+
+            // Descending order handler
+            document.getElementById('descBtn').addEventListener('click', function() {
+                mapped = [...mapped].sort((a, b) => b - a);
+                render(mapped, 'The descending order of mapped values are:');
+            });
+        })();
+    </script>
+
+</body>
+</html>
